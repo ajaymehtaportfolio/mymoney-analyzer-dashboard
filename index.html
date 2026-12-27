@@ -61,6 +61,15 @@
       }
       .dark .responsive-table td:last-child { border-top-color: #334155; }
     }
+    .tx-scroll-wrap {
+      max-height: 460px;
+      overflow-y: auto;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 640px) {
+      .tx-scroll-wrap { max-height: 520px; }
+    }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen transition-colors">
@@ -227,9 +236,9 @@
           </select>
         </div>
       </div>
-      <div class="overflow-x-auto">
+      <div class="tx-scroll-wrap">
         <table class="responsive-table w-full text-sm text-left">
-          <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500 dark:text-slate-400">
+          <thead class="sticky top-0 z-10 bg-slate-50 dark:bg-slate-800 text-xs uppercase text-slate-500 dark:text-slate-400">
             <tr>
               <th class="px-4 py-2.5">Date</th>
               <th class="px-4 py-2.5">Category</th>
@@ -240,6 +249,13 @@
           </thead>
           <tbody id="txTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
         </table>
+      </div>
+      <div class="px-4 py-3 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="pageInfo" class="text-slate-500 dark:text-slate-400">Page 1 of 1</span>
+        <div class="flex items-center gap-2">
+          <button id="btnPrevPage" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">Prev</button>
+          <button id="btnNextPage" class="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40">Next</button>
+        </div>
       </div>
     </section>
   </main>
